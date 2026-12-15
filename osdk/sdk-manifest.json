@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-quarry-walk-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiQuarryWalk",
+  "ontologySha256": "51c3bb7952a788b9914200b9f3b8cf7c268b218395ff0f8ee4f36967290b6075",
+  "ontologyMetadataSha256": "1beb540fd0614a5d300fce059ce30b3da5bb7e60591e9e232ba044858f30d8e5",
+  "sdkTreeSha256": "5f1cf952be963ca4d73eeb49dd3906ae35a91c7363733e723dfd6b6dd54dd1f1",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4a05f979bc96bc8a6470438456eae90346a364aa556634d2323753ffb81de605"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d143177cf4deb429d6711c468c79ea87a3b07a95a55339316d7c3d1311bb7b2e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "dc9d7af3aa44f10b771fa45aef16343cafe2572585b9feb6395b500e477940e4"
+    },
+    {
+      "path": "sdk/ontology/actions/activateQuarryWalkBlueprint.ts",
+      "sha256": "11edbbca9b2a564835357ffae6b88a05866822b240370248f69c73e8a27f4a83"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateQuarryWalkBlueprint.ts",
+      "sha256": "e780749befc67f1b5e86067ec9436e7bbe951aa2f01754edf7348884f7640764"
+    },
+    {
+      "path": "sdk/ontology/actions/reassignCameraMode.ts",
+      "sha256": "257ffc68c045063f6e65ad6b95df828f74fb98c3db459b62a436b436380a7312"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshTerrainAdapter.ts",
+      "sha256": "52f409cab5fb619a9b9fbc20f2909ffbfca4cc485f48c01b82bdf71cfdcae133"
+    },
+    {
+      "path": "sdk/ontology/actions/toggleBiomeSelection.ts",
+      "sha256": "97cc9407b8ca3240073fe11e28b0a196a3bd41e574e7a7f250704a4b1becce95"
+    },
+    {
+      "path": "sdk/ontology/actions/updateSpawnCoordinates.ts",
+      "sha256": "38767b9e1c4f87a1333db1ea020410f3a9b70bdbbb14d4b811ddc3d925d724ff"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "778e7a4bb1113f0604396f31ef0710d2bc3f59c063c840f796fd710766c5877e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "db92626b602a7968dfcb531cd3373ea7468d22ef2031ae417f0bafbf0ef30dd8"
+    },
+    {
+      "path": "sdk/ontology/objects/BiomeSelection.ts",
+      "sha256": "c8f6b8acc7f22e88e1d37464c434ee37d2e9d3537ce4c7b0a348105c176cc9c8"
+    },
+    {
+      "path": "sdk/ontology/objects/CameraModeConfig.ts",
+      "sha256": "9b0650757d79e1d6754015367e5e2661065d894f721dac6936d109ae6f682167"
+    },
+    {
+      "path": "sdk/ontology/objects/PipelineWiringRecord.ts",
+      "sha256": "d06fb6120d929ac89a740f686e93d9617132f016c2b0f3b469818991cb03707b"
+    },
+    {
+      "path": "sdk/ontology/objects/QuarryWalkBlueprint.ts",
+      "sha256": "8dcaea10f0b8f963ddd6c5923adc08af7af376133105bd50a342836366bfb3a4"
+    },
+    {
+      "path": "sdk/ontology/objects/SpawnPosition.ts",
+      "sha256": "402cccd048dd78a366d8eeb640afd5b8f5a28a8792021b818458f44a311ba679"
+    },
+    {
+      "path": "sdk/ontology/objects/TerrainAdapterParams.ts",
+      "sha256": "be9baf819d596089b0a848e11b6aee5d462ec70d874bad9d1b4ad4fb5d92f45a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
