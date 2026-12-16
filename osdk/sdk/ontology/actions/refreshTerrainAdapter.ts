@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace refreshTerrainAdapter {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    chunkSizeMeters: {
-      displayName: 'ChunkSizeMeters';
+    adapterVersion: {
+      displayName: 'AdapterVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,23 +53,35 @@ export namespace refreshTerrainAdapter {
       nullable: false;
       type: 'string';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    isRefreshPending: {
+      displayName: 'IsRefreshPending';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    lastRefreshedAt: {
+      displayName: 'LastRefreshedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    lodLevel: {
-      displayName: 'LodLevel';
+    lodDistanceMeters: {
+      displayName: 'LodDistanceMeters';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
-    terrainStreamingEnabled: {
-      displayName: 'TerrainStreamingEnabled';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,8 +95,8 @@ export namespace refreshTerrainAdapter {
       nullable: false;
       type: 'string';
     };
-    waterSurfaceHeight: {
-      displayName: 'WaterSurfaceHeight';
+    waterLevelMeters: {
+      displayName: 'WaterLevelMeters';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -86,10 +104,12 @@ export namespace refreshTerrainAdapter {
   };
 
   /**
-   * Updates the lastUpdated timestamp and lodLevel on the target terrain adapter record.
+   * Triggers a refresh of terrain and water adapter parameters for the quarry-walk scene.
    */
   export interface Params {
-    readonly chunkSizeMeters?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly adapterVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,23 +121,27 @@ export namespace refreshTerrainAdapter {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isRefreshPending?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lodLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly lastRefreshedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly terrainStreamingEnabled: ActionParam.PrimitiveType<'boolean'>;
+    readonly lodDistanceMeters: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly waterSurfaceHeight: ActionParam.PrimitiveType<'double'>;
+    readonly waterLevelMeters: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the lastUpdated timestamp and lodLevel on the target terrain adapter record.
+     * Triggers a refresh of terrain and water adapter parameters for the quarry-walk scene.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: refreshTerrainAdapter.Params,
@@ -132,29 +156,32 @@ export namespace refreshTerrainAdapter {
 }
 
 /**
- * Updates the lastUpdated timestamp and lodLevel on the target terrain adapter record.
+ * Triggers a refresh of terrain and water adapter parameters for the quarry-walk scene.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [chunkSizeMeters]
+ * @param {ActionParam.PrimitiveType<"string">} adapterVersion
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"integer">} lodLevel
- * @param {ActionParam.PrimitiveType<"boolean">} terrainStreamingEnabled
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRefreshPending]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRefreshedAt]
+ * @param {ActionParam.PrimitiveType<"double">} lodDistanceMeters
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} waterSurfaceHeight
+ * @param {ActionParam.PrimitiveType<"double">} waterLevelMeters
  */
 export interface refreshTerrainAdapter extends ActionDefinition<refreshTerrainAdapter.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'refreshTerrainAdapter';
-    description: 'Updates the lastUpdated timestamp and lodLevel on the target terrain adapter record.';
+    description: 'Triggers a refresh of terrain and water adapter parameters for the quarry-walk scene.';
     displayName: 'Refresh Terrain Adapter';
     modifiedEntities: {
       TerrainAdapterParams: {

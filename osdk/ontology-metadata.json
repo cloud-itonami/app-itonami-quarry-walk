@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-quarry-walk-blueprint": {
       "apiName": "activate-quarry-walk-blueprint",
-      "description": "Sets isActive to true on the target blueprint, enabling it for pipeline execution.",
+      "description": "Activates a quarry-walk blueprint, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE admission.",
       "displayName": "Activate Quarry Walk Blueprint",
       "operations": [
         {
@@ -27,6 +27,15 @@
           "description": "",
           "displayName": "BlueprintName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -133,6 +142,33 @@
           },
           "description": "",
           "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastModifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +196,7 @@
     },
     "deactivate-quarry-walk-blueprint": {
       "apiName": "deactivate-quarry-walk-blueprint",
-      "description": "Sets isActive to false on the target blueprint, disabling it from the active pipeline.",
+      "description": "Deactivates a quarry-walk blueprint, revoking its execution admission and egress permission.",
       "displayName": "Deactivate Quarry Walk Blueprint",
       "operations": [
         {
@@ -185,6 +221,15 @@
           "description": "",
           "displayName": "BlueprintName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -294,6 +339,33 @@
           "required": false,
           "typeClasses": []
         },
+        "lastModifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -318,7 +390,7 @@
     },
     "reassign-camera-mode": {
       "apiName": "reassign-camera-mode",
-      "description": "Updates the modeIdentifier on the target camera mode configuration to a new named mode.",
+      "description": "Reassigns the active camera mode for a quarry-walk blueprint, respecting lock constraints.",
       "displayName": "Reassign Camera Mode",
       "operations": [
         {
@@ -327,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -380,15 +461,6 @@
               }
             }
           }
-        },
-        "farClipDistance": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FarClipDistance",
-          "required": false,
-          "typeClasses": []
         },
         "fieldOfViewDegrees": {
           "dataType": {
@@ -434,31 +506,49 @@
             }
           }
         },
-        "inputWiringEnabled": {
+        "isLocked": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "InputWiringEnabled",
+          "displayName": "IsLocked",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastReassignedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastReassignedAt",
           "required": false,
           "typeClasses": []
         },
-        "modeIdentifier": {
+        "modeCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ModeIdentifier",
+          "displayName": "ModeCode",
           "required": true,
           "typeClasses": []
         },
-        "nearClipDistance": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "NearClipDistance",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -485,7 +575,7 @@
     },
     "refresh-terrain-adapter": {
       "apiName": "refresh-terrain-adapter",
-      "description": "Updates the lastUpdated timestamp and lodLevel on the target terrain adapter record.",
+      "description": "Triggers a refresh of terrain and water adapter parameters for the quarry-walk scene.",
       "displayName": "Refresh Terrain Adapter",
       "operations": [
         {
@@ -494,12 +584,21 @@
         }
       ],
       "parameters": {
-        "chunkSizeMeters": {
+        "adapterVersion": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ChunkSizeMeters",
+          "displayName": "AdapterVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -592,31 +691,49 @@
             }
           }
         },
-        "lastUpdated": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastUpdated",
-          "required": false,
-          "typeClasses": []
-        },
-        "lodLevel": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "LodLevel",
-          "required": true,
-          "typeClasses": []
-        },
-        "terrainStreamingEnabled": {
+        "isRefreshPending": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "TerrainStreamingEnabled",
+          "displayName": "IsRefreshPending",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastRefreshedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastRefreshedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "lodDistanceMeters": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "LodDistanceMeters",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -637,12 +754,12 @@
           "required": true,
           "typeClasses": []
         },
-        "waterSurfaceHeight": {
+        "waterLevelMeters": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "WaterSurfaceHeight",
+          "displayName": "WaterLevelMeters",
           "required": true,
           "typeClasses": []
         }
@@ -652,7 +769,7 @@
     },
     "toggle-biome-selection": {
       "apiName": "toggle-biome-selection",
-      "description": "Flips the biomeEnabled boolean on the target biome selection record.",
+      "description": "Toggles the active biome selection for the quarry-walk scene.",
       "displayName": "Toggle Biome Selection",
       "operations": [
         {
@@ -661,22 +778,22 @@
         }
       ],
       "parameters": {
-        "biomeEnabled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "BiomeEnabled",
-          "required": true,
-          "typeClasses": []
-        },
-        "biomeIdentifier": {
+        "biomeCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BiomeIdentifier",
+          "displayName": "BiomeCode",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -768,22 +885,49 @@
             }
           }
         },
-        "selectionPriority": {
+        "isDefault": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "SelectionPriority",
+          "displayName": "IsDefault",
           "required": true,
           "typeClasses": []
         },
-        "spawnDensityFactor": {
+        "lastToggledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastToggledAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "selectionWeight": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SpawnDensityFactor",
-          "required": false,
+          "displayName": "SelectionWeight",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -810,7 +954,7 @@
     },
     "update-spawn-coordinates": {
       "apiName": "update-spawn-coordinates",
-      "description": "Modifies the x, y, z coordinate values on the target spawn position record.",
+      "description": "Updates the x, y, z spawn coordinates for the quarry-walk player entry point.",
       "displayName": "Update Spawn Coordinates",
       "operations": [
         {
@@ -819,6 +963,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -908,12 +1061,39 @@
             }
           }
         },
-        "spawnEnabled": {
+        "isGroundLevel": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "SpawnEnabled",
+          "displayName": "IsGroundLevel",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastUpdatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -953,15 +1133,6 @@
           "required": true,
           "typeClasses": []
         },
-        "yawAngle": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "YawAngle",
-          "required": false,
-          "typeClasses": []
-        },
         "zCoordinate": {
           "dataType": {
             "type": "double"
@@ -978,117 +1149,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-quarry-walk under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BiomeSelection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1097,11 +1260,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "constrainedSpawns",
-          "cardinality": "MANY",
-          "displayName": "constrainedSpawns",
-          "linkTypeRid": "ri.BiomeSelection.biome-constrains-spawn.SpawnPosition",
-          "objectTypeApiName": "SpawnPosition",
+          "apiName": "parentBlueprint",
+          "cardinality": "ONE",
+          "displayName": "parentBlueprint",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.QuarryWalkBlueprint.biome-selections.BiomeSelection",
+          "objectTypeApiName": "QuarryWalkBlueprint",
           "status": "ACTIVE"
         }
       ],
@@ -1109,7 +1273,7 @@
         "aliases": [],
         "apiName": "BiomeSelection",
         "datasources": [],
-        "description": "Record capturing which biome is selected for the quarry-walk session and its associated spawn and terrain constraints.",
+        "description": "Typed scalar record governing which biome the quarry-walk scene renders, replacing open-ended host map exposure.",
         "displayName": "Biome Selection",
         "icon": {
           "color": "#2D72D2",
@@ -1119,24 +1283,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "biomeEnabled": {
+          "biomeCode": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "BiomeEnabled",
-            "rid": "ri.BiomeSelection.biomeEnabled",
+            "displayName": "BiomeCode",
+            "rid": "ri.BiomeSelection.biomeCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "biomeIdentifier": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BiomeIdentifier",
-            "rid": "ri.BiomeSelection.biomeIdentifier",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BiomeSelection.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1203,24 +1367,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "selectionPriority": {
+          "isDefault": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "SelectionPriority",
-            "rid": "ri.BiomeSelection.selectionPriority",
+            "displayName": "IsDefault",
+            "rid": "ri.BiomeSelection.isDefault",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "spawnDensityFactor": {
+          "lastToggledAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastToggledAt",
+            "rid": "ri.BiomeSelection.lastToggledAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BiomeSelection.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BiomeSelection.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "selectionWeight": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "SpawnDensityFactor",
-            "rid": "ri.BiomeSelection.spawnDensityFactor",
+            "displayName": "SelectionWeight",
+            "rid": "ri.BiomeSelection.selectionWeight",
             "status": {
               "type": "active"
             },
@@ -1261,7 +1461,7 @@
     "CameraModeConfig": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1274,7 +1474,7 @@
           "cardinality": "ONE",
           "displayName": "parentBlueprint",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.QuarryWalkBlueprint.blueprint-contains-camera.CameraModeConfig",
+          "linkTypeRid": "ri.QuarryWalkBlueprint.camera-mode-configs.CameraModeConfig",
           "objectTypeApiName": "QuarryWalkBlueprint",
           "status": "ACTIVE"
         }
@@ -1283,7 +1483,7 @@
         "aliases": [],
         "apiName": "CameraModeConfig",
         "datasources": [],
-        "description": "Configuration record specifying camera mode, field-of-view, and input wiring parameters for the quarry-walk session.",
+        "description": "Typed scalar record for camera mode assignment, replacing the legacy wasm-bindgen camera/input wiring.",
         "displayName": "Camera Mode Configuration",
         "icon": {
           "color": "#2D72D2",
@@ -1293,6 +1493,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CameraModeConfig.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1341,18 +1553,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "farClipDistance": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FarClipDistance",
-            "rid": "ri.CameraModeConfig.farClipDistance",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "fieldOfViewDegrees": {
             "dataType": {
               "type": "double"
@@ -1377,36 +1577,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inputWiringEnabled": {
+          "isLocked": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "InputWiringEnabled",
-            "rid": "ri.CameraModeConfig.inputWiringEnabled",
+            "displayName": "IsLocked",
+            "rid": "ri.CameraModeConfig.isLocked",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "modeIdentifier": {
+          "lastReassignedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastReassignedAt",
+            "rid": "ri.CameraModeConfig.lastReassignedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "modeCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ModeIdentifier",
-            "rid": "ri.CameraModeConfig.modeIdentifier",
+            "displayName": "ModeCode",
+            "rid": "ri.CameraModeConfig.modeCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nearClipDistance": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "NearClipDistance",
-            "rid": "ri.CameraModeConfig.nearClipDistance",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CameraModeConfig.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CameraModeConfig.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1447,7 +1671,7 @@
     "PipelineWiringRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1456,12 +1680,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceTerrainParams",
+          "apiName": "parentBlueprint",
           "cardinality": "ONE",
-          "displayName": "sourceTerrainParams",
+          "displayName": "parentBlueprint",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TerrainAdapterParams.terrain-feeds-pipeline.PipelineWiringRecord",
-          "objectTypeApiName": "TerrainAdapterParams",
+          "linkTypeRid": "ri.QuarryWalkBlueprint.pipeline-wiring-records.PipelineWiringRecord",
+          "objectTypeApiName": "QuarryWalkBlueprint",
           "status": "ACTIVE"
         }
       ],
@@ -1469,7 +1693,7 @@
         "aliases": [],
         "apiName": "PipelineWiringRecord",
         "datasources": [],
-        "description": "Record documenting the capability-gated wiring between KamiApp, kami_pipelines, and kami_terrain_scene builder calls.",
+        "description": "Record tracking the capability-gated wiring between KamiApp, kami_pipelines, and kami_terrain_scene builder calls.",
         "displayName": "Pipeline Wiring Record",
         "icon": {
           "color": "#2D72D2",
@@ -1479,6 +1703,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PipelineWiringRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1539,24 +1775,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceBuilder": {
+          "isCapabilityGated": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "SourceBuilder",
-            "rid": "ri.PipelineWiringRecord.sourceBuilder",
+            "displayName": "IsCapabilityGated",
+            "rid": "ri.PipelineWiringRecord.isCapabilityGated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetBuilder": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetBuilder",
-            "rid": "ri.PipelineWiringRecord.targetBuilder",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PipelineWiringRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PipelineWiringRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceStage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceStage",
+            "rid": "ri.PipelineWiringRecord.sourceStage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetStage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetStage",
+            "rid": "ri.PipelineWiringRecord.targetStage",
             "status": {
               "type": "active"
             },
@@ -1587,36 +1859,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "wiredAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "WiredAt",
-            "rid": "ri.PipelineWiringRecord.wiredAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "wiringActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "WiringActive",
-            "rid": "ri.PipelineWiringRecord.wiringActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "wiringSequence": {
+          "wiringOrder": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "WiringSequence",
-            "rid": "ri.PipelineWiringRecord.wiringSequence",
+            "displayName": "WiringOrder",
+            "rid": "ri.PipelineWiringRecord.wiringOrder",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "wiringSlot": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WiringSlot",
+            "rid": "ri.PipelineWiringRecord.wiringSlot",
             "status": {
               "type": "active"
             },
@@ -1633,7 +1893,7 @@
     "QuarryWalkBlueprint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1642,27 +1902,61 @@
       },
       "linkTypes": [
         {
-          "apiName": "spawnPositions",
+          "apiName": "biomeSelections",
           "cardinality": "MANY",
-          "displayName": "spawnPositions",
-          "linkTypeRid": "ri.QuarryWalkBlueprint.blueprint-contains-spawn.SpawnPosition",
-          "objectTypeApiName": "SpawnPosition",
+          "displayName": "biomeSelections",
+          "linkTypeRid": "ri.QuarryWalkBlueprint.biome-selections.BiomeSelection",
+          "objectTypeApiName": "BiomeSelection",
           "status": "ACTIVE"
         },
         {
-          "apiName": "cameraConfigs",
+          "apiName": "cameraModeConfigs",
           "cardinality": "MANY",
-          "displayName": "cameraConfigs",
-          "linkTypeRid": "ri.QuarryWalkBlueprint.blueprint-contains-camera.CameraModeConfig",
+          "displayName": "cameraModeConfigs",
+          "linkTypeRid": "ri.QuarryWalkBlueprint.camera-mode-configs.CameraModeConfig",
           "objectTypeApiName": "CameraModeConfig",
           "status": "ACTIVE"
         },
         {
-          "apiName": "terrainParams",
+          "apiName": "terrainAdapterParams",
           "cardinality": "MANY",
-          "displayName": "terrainParams",
-          "linkTypeRid": "ri.QuarryWalkBlueprint.blueprint-contains-terrain.TerrainAdapterParams",
+          "displayName": "terrainAdapterParams",
+          "linkTypeRid": "ri.QuarryWalkBlueprint.terrain-adapter-params.TerrainAdapterParams",
           "objectTypeApiName": "TerrainAdapterParams",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "spawnPositions",
+          "cardinality": "MANY",
+          "displayName": "spawnPositions",
+          "linkTypeRid": "ri.QuarryWalkBlueprint.spawn-positions.SpawnPosition",
+          "objectTypeApiName": "SpawnPosition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "pipelineWiringRecords",
+          "cardinality": "MANY",
+          "displayName": "pipelineWiringRecords",
+          "linkTypeRid": "ri.QuarryWalkBlueprint.pipeline-wiring-records.PipelineWiringRecord",
+          "objectTypeApiName": "PipelineWiringRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.quarry-walk-configuration-to-repository-anchor.QuarryWalkBlueprint",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.quarry-walk-configuration-to-canonical-parent.QuarryWalkBlueprint",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1670,7 +1964,7 @@
         "aliases": [],
         "apiName": "QuarryWalkBlueprint",
         "datasources": [],
-        "description": "Top-level configuration contract artifact that binds together spawn, camera, terrain, and biome settings for a quarry-walk session.",
+        "description": "Top-level configuration contract for the quarry-walk game, restored from the legacy kami-engine Rust crate as part of the clj-wgsl migration.",
         "displayName": "Quarry Walk Blueprint",
         "icon": {
           "color": "#2D72D2",
@@ -1698,6 +1992,18 @@
             },
             "displayName": "BlueprintName",
             "rid": "ri.QuarryWalkBlueprint.blueprintName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.QuarryWalkBlueprint.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1788,6 +2094,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lastModifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModifiedAt",
+            "rid": "ri.QuarryWalkBlueprint.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.QuarryWalkBlueprint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.QuarryWalkBlueprint.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1822,7 +2164,7 @@
     "SpawnPosition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1835,17 +2177,8 @@
           "cardinality": "ONE",
           "displayName": "parentBlueprint",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.QuarryWalkBlueprint.blueprint-contains-spawn.SpawnPosition",
+          "linkTypeRid": "ri.QuarryWalkBlueprint.spawn-positions.SpawnPosition",
           "objectTypeApiName": "QuarryWalkBlueprint",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "constrainingBiome",
-          "cardinality": "ONE",
-          "displayName": "constrainingBiome",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BiomeSelection.biome-constrains-spawn.SpawnPosition",
-          "objectTypeApiName": "BiomeSelection",
           "status": "ACTIVE"
         }
       ],
@@ -1853,7 +2186,7 @@
         "aliases": [],
         "apiName": "SpawnPosition",
         "datasources": [],
-        "description": "Typed scalar export defining the initial spawn coordinates and orientation for the quarry-walk entity.",
+        "description": "Typed scalar record for the player spawn coordinate, preserving portable configuration without exposing an open-ended host map.",
         "displayName": "Spawn Position",
         "icon": {
           "color": "#2D72D2",
@@ -1863,6 +2196,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SpawnPosition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1923,12 +2268,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "spawnEnabled": {
+          "isGroundLevel": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "SpawnEnabled",
-            "rid": "ri.SpawnPosition.spawnEnabled",
+            "displayName": "IsGroundLevel",
+            "rid": "ri.SpawnPosition.isGroundLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastUpdatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastUpdatedAt",
+            "rid": "ri.SpawnPosition.lastUpdatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SpawnPosition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SpawnPosition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1983,18 +2364,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "yawAngle": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "YawAngle",
-            "rid": "ri.SpawnPosition.yawAngle",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "zCoordinate": {
             "dataType": {
               "type": "double"
@@ -2017,7 +2386,7 @@
     "TerrainAdapterParams": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2030,16 +2399,8 @@
           "cardinality": "ONE",
           "displayName": "parentBlueprint",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.QuarryWalkBlueprint.blueprint-contains-terrain.TerrainAdapterParams",
+          "linkTypeRid": "ri.QuarryWalkBlueprint.terrain-adapter-params.TerrainAdapterParams",
           "objectTypeApiName": "QuarryWalkBlueprint",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "pipelineWiringRecords",
-          "cardinality": "MANY",
-          "displayName": "pipelineWiringRecords",
-          "linkTypeRid": "ri.TerrainAdapterParams.terrain-feeds-pipeline.PipelineWiringRecord",
-          "objectTypeApiName": "PipelineWiringRecord",
           "status": "ACTIVE"
         }
       ],
@@ -2047,7 +2408,7 @@
         "aliases": [],
         "apiName": "TerrainAdapterParams",
         "datasources": [],
-        "description": "Typed scalar export for terrain streaming and water adapter parameters consumed by kami_terrain_scene.",
+        "description": "Typed scalar record for terrain and water adapter parameters consumed by kami_pipelines.",
         "displayName": "Terrain Adapter Parameters",
         "icon": {
           "color": "#2D72D2",
@@ -2057,12 +2418,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "chunkSizeMeters": {
+          "adapterVersion": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ChunkSizeMeters",
-            "rid": "ri.TerrainAdapterParams.chunkSizeMeters",
+            "displayName": "AdapterVersion",
+            "rid": "ri.TerrainAdapterParams.adapterVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TerrainAdapterParams.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2129,36 +2502,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastUpdated",
-            "rid": "ri.TerrainAdapterParams.lastUpdated",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lodLevel": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "LodLevel",
-            "rid": "ri.TerrainAdapterParams.lodLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "terrainStreamingEnabled": {
+          "isRefreshPending": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "TerrainStreamingEnabled",
-            "rid": "ri.TerrainAdapterParams.terrainStreamingEnabled",
+            "displayName": "IsRefreshPending",
+            "rid": "ri.TerrainAdapterParams.isRefreshPending",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastRefreshedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastRefreshedAt",
+            "rid": "ri.TerrainAdapterParams.lastRefreshedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lodDistanceMeters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "LodDistanceMeters",
+            "rid": "ri.TerrainAdapterParams.lodDistanceMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TerrainAdapterParams.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TerrainAdapterParams.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2189,12 +2586,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "waterSurfaceHeight": {
+          "waterLevelMeters": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "WaterSurfaceHeight",
-            "rid": "ri.TerrainAdapterParams.waterSurfaceHeight",
+            "displayName": "WaterLevelMeters",
+            "rid": "ri.TerrainAdapterParams.waterLevelMeters",
             "status": {
               "type": "active"
             },
@@ -2207,54 +2604,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "quarryWalkConfigurationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "quarryWalkConfigurationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.quarry-walk-configuration-to-repository-anchor.QuarryWalkBlueprint",
+          "objectTypeApiName": "QuarryWalkBlueprint",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "quarryWalkConfigurationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "quarryWalkConfigurationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.quarry-walk-configuration-to-canonical-parent.QuarryWalkBlueprint",
+          "objectTypeApiName": "QuarryWalkBlueprint",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiQuarryWalk",
-    "description": "Ontology for the quarry-walk game configuration contract governing spawn positions, camera modes, terrain/water adapter parameters, and biome selection within the Kami engine substrate.",
+    "description": "Safety-gated configuration ontology for the quarry-walk game blueprint, governing spawn positions, camera modes, biome selections, terrain adapter parameters, and pipeline wiring records migrated from",
     "displayName": "Quarry Walk Configuration Contract",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-quarry-walk-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

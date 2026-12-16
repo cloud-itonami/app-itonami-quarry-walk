@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TerrainAdapterParams } from './TerrainAdapterParams.js';
+import type { QuarryWalkBlueprint } from './QuarryWalkBlueprint.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,33 @@ import type {
 
 export namespace PipelineWiringRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'sourceBuilder'
-    | 'targetBuilder'
+    | 'isCapabilityGated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceStage'
+    | 'targetStage'
     | 'updatedAt'
     | 'validationDigest'
-    | 'wiredAt'
-    | 'wiringActive'
-    | 'wiringSequence';
+    | 'wiringOrder'
+    | 'wiringSlot';
 
   export interface Links {
-    readonly sourceTerrainParams: $SingleLinkAccessor<TerrainAdapterParams>;
+    readonly parentBlueprint: $SingleLinkAccessor<QuarryWalkBlueprint>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +77,33 @@ export namespace PipelineWiringRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SourceBuilder'
+     *   display name: 'IsCapabilityGated'
      */
-    readonly sourceBuilder: $PropType['string'] | undefined;
+    readonly isCapabilityGated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetBuilder'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetBuilder: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceStage'
+     */
+    readonly sourceStage: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetStage'
+     */
+    readonly targetStage: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,21 +119,15 @@ export namespace PipelineWiringRecord {
     /**
      *   property status: active
      *
-     *   display name: 'WiredAt'
+     *   display name: 'WiringOrder'
      */
-    readonly wiredAt: $PropType['timestamp'] | undefined;
+    readonly wiringOrder: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'WiringActive'
+     *   display name: 'WiringSlot'
      */
-    readonly wiringActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WiringSequence'
-     */
-    readonly wiringSequence: $PropType['integer'] | undefined;
+    readonly wiringSlot: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface PipelineWiringRecord extends $ObjectTypeDefinition {
     strictProps: PipelineWiringRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PipelineWiringRecord';
-    description: 'Record documenting the capability-gated wiring between KamiApp, kami_pipelines, and kami_terrain_scene builder calls.';
+    description: 'Record tracking the capability-gated wiring between KamiApp, kami_pipelines, and kami_terrain_scene builder calls.';
     displayName: 'Pipeline Wiring Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface PipelineWiringRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceTerrainParams: $ObjectMetadata.Link<TerrainAdapterParams, false>;
+      parentBlueprint: $ObjectMetadata.Link<QuarryWalkBlueprint, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +218,33 @@ export interface PipelineWiringRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceBuilder'
+       *   display name: 'IsCapabilityGated'
        */
-      sourceBuilder: $PropertyDef<'string', 'nullable', 'single'>;
+      isCapabilityGated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetBuilder'
+       *   display name: 'OntologyVerificationState'
        */
-      targetBuilder: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceStage'
+       */
+      sourceStage: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetStage'
+       */
+      targetStage: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,21 +260,15 @@ export interface PipelineWiringRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WiredAt'
+       *   display name: 'WiringOrder'
        */
-      wiredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      wiringOrder: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'WiringActive'
+       *   display name: 'WiringSlot'
        */
-      wiringActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WiringSequence'
-       */
-      wiringSequence: $PropertyDef<'integer', 'nullable', 'single'>;
+      wiringSlot: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.PipelineWiringRecord';
     status: 'ACTIVE';

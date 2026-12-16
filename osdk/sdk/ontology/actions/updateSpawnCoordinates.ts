@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateSpawnCoordinates {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,29 @@ export namespace updateSpawnCoordinates {
       nullable: false;
       type: 'string';
     };
-    spawnEnabled: {
-      displayName: 'SpawnEnabled';
+    isGroundLevel: {
+      displayName: 'IsGroundLevel';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    lastUpdatedAt: {
+      displayName: 'LastUpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -65,12 +89,6 @@ export namespace updateSpawnCoordinates {
       nullable: false;
       type: 'double';
     };
-    yawAngle: {
-      displayName: 'YawAngle';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     yCoordinate: {
       displayName: 'YCoordinate';
       multiplicity: false;
@@ -86,9 +104,11 @@ export namespace updateSpawnCoordinates {
   };
 
   /**
-   * Modifies the x, y, z coordinate values on the target spawn position record.
+   * Updates the x, y, z spawn coordinates for the quarry-walk player entry point.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +119,19 @@ export namespace updateSpawnCoordinates {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly spawnEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isGroundLevel?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastUpdatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly xCoordinate: ActionParam.PrimitiveType<'double'>;
-
-    readonly yawAngle?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly yCoordinate: ActionParam.PrimitiveType<'double'>;
 
@@ -117,7 +141,7 @@ export namespace updateSpawnCoordinates {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Modifies the x, y, z coordinate values on the target spawn position record.
+     * Updates the x, y, z spawn coordinates for the quarry-walk player entry point.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateSpawnCoordinates.Params,
@@ -132,29 +156,32 @@ export namespace updateSpawnCoordinates {
 }
 
 /**
- * Modifies the x, y, z coordinate values on the target spawn position record.
+ * Updates the x, y, z spawn coordinates for the quarry-walk player entry point.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [spawnEnabled]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isGroundLevel]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"double">} xCoordinate
- * @param {ActionParam.PrimitiveType<"double">} [yawAngle]
  * @param {ActionParam.PrimitiveType<"double">} yCoordinate
  * @param {ActionParam.PrimitiveType<"double">} zCoordinate
  */
 export interface updateSpawnCoordinates extends ActionDefinition<updateSpawnCoordinates.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateSpawnCoordinates';
-    description: 'Modifies the x, y, z coordinate values on the target spawn position record.';
+    description: 'Updates the x, y, z spawn coordinates for the quarry-walk player entry point.';
     displayName: 'Update Spawn Coordinates';
     modifiedEntities: {
       SpawnPosition: {

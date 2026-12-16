@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace toggleBiomeSelection {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    biomeEnabled: {
-      displayName: 'BiomeEnabled';
+    biomeCode: {
+      displayName: 'BiomeCode';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
-    biomeIdentifier: {
-      displayName: 'BiomeIdentifier';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,16 +53,34 @@ export namespace toggleBiomeSelection {
       nullable: false;
       type: 'string';
     };
-    selectionPriority: {
-      displayName: 'SelectionPriority';
+    isDefault: {
+      displayName: 'IsDefault';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'boolean';
     };
-    spawnDensityFactor: {
-      displayName: 'SpawnDensityFactor';
+    lastToggledAt: {
+      displayName: 'LastToggledAt';
       multiplicity: false;
       nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    selectionWeight: {
+      displayName: 'SelectionWeight';
+      multiplicity: false;
+      nullable: false;
       type: 'double';
     };
     updatedAt: {
@@ -80,12 +98,12 @@ export namespace toggleBiomeSelection {
   };
 
   /**
-   * Flips the biomeEnabled boolean on the target biome selection record.
+   * Toggles the active biome selection for the quarry-walk scene.
    */
   export interface Params {
-    readonly biomeEnabled: ActionParam.PrimitiveType<'boolean'>;
+    readonly biomeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly biomeIdentifier: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +115,15 @@ export namespace toggleBiomeSelection {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly selectionPriority: ActionParam.PrimitiveType<'integer'>;
+    readonly isDefault: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly spawnDensityFactor?: ActionParam.PrimitiveType<'double'> | null;
+    readonly lastToggledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly selectionWeight: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace toggleBiomeSelection {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Flips the biomeEnabled boolean on the target biome selection record.
+     * Toggles the active biome selection for the quarry-walk scene.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: toggleBiomeSelection.Params,
@@ -124,28 +148,31 @@ export namespace toggleBiomeSelection {
 }
 
 /**
- * Flips the biomeEnabled boolean on the target biome selection record.
+ * Toggles the active biome selection for the quarry-walk scene.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} biomeEnabled
- * @param {ActionParam.PrimitiveType<"string">} biomeIdentifier
+ * @param {ActionParam.PrimitiveType<"string">} biomeCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} selectionPriority
- * @param {ActionParam.PrimitiveType<"double">} [spawnDensityFactor]
+ * @param {ActionParam.PrimitiveType<"boolean">} isDefault
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastToggledAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} selectionWeight
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface toggleBiomeSelection extends ActionDefinition<toggleBiomeSelection.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'toggleBiomeSelection';
-    description: 'Flips the biomeEnabled boolean on the target biome selection record.';
+    description: 'Toggles the active biome selection for the quarry-walk scene.';
     displayName: 'Toggle Biome Selection';
     modifiedEntities: {
       BiomeSelection: {

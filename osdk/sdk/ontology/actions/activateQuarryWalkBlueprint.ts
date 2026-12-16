@@ -23,6 +23,12 @@ export namespace activateQuarryWalkBlueprint {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -65,6 +71,24 @@ export namespace activateQuarryWalkBlueprint {
       nullable: true;
       type: 'boolean';
     };
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -80,12 +104,14 @@ export namespace activateQuarryWalkBlueprint {
   };
 
   /**
-   * Sets isActive to true on the target blueprint, enabling it for pipeline execution.
+   * Activates a quarry-walk blueprint, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE admission.
    */
   export interface Params {
     readonly blueprintId: ActionParam.PrimitiveType<'string'>;
 
     readonly blueprintName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,6 +127,12 @@ export namespace activateQuarryWalkBlueprint {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
@@ -109,7 +141,7 @@ export namespace activateQuarryWalkBlueprint {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isActive to true on the target blueprint, enabling it for pipeline execution.
+     * Activates a quarry-walk blueprint, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE admission.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateQuarryWalkBlueprint.Params,
@@ -124,7 +156,7 @@ export namespace activateQuarryWalkBlueprint {
 }
 
 /**
- * Sets isActive to true on the target blueprint, enabling it for pipeline execution.
+ * Activates a quarry-walk blueprint, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE admission.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -132,6 +164,7 @@ export namespace activateQuarryWalkBlueprint {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} blueprintId
  * @param {ActionParam.PrimitiveType<"string">} blueprintName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} domainSlug
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -139,13 +172,16 @@ export namespace activateQuarryWalkBlueprint {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateQuarryWalkBlueprint extends ActionDefinition<activateQuarryWalkBlueprint.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateQuarryWalkBlueprint';
-    description: 'Sets isActive to true on the target blueprint, enabling it for pipeline execution.';
+    description: 'Activates a quarry-walk blueprint, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE admission.';
     displayName: 'Activate Quarry Walk Blueprint';
     modifiedEntities: {
       QuarryWalkBlueprint: {

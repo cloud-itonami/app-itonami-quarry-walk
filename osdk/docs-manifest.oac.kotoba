@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-quarry-walk
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.quarrywalkconfiguration.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-quarry-walk")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 899)
+    (:md/sha256 "e7f5f569d34597efb00503439f0c37cd5a256f69767a6651cdf8f4fcdcb6fbcb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 1270)
+    (:md/sha256 "c1d54f6fa4d47b5ddf7fc0e8e8287c7dc82820971da9dc9fe75e4739ad1e690a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-kotoba-source-authority.md")
+    (:md/role :adr)
+    (:md/bytes 3531)
+    (:md/sha256 "fed5b80cc610cc79a8c176ce9d7fd215d03cf5a9eb0861a29843016b3bb4c4b4"))
+
+)
