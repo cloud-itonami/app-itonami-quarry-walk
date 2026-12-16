@@ -1,9 +1,13 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SpawnPosition } from './SpawnPosition.js';
+import type { BiomeSelection } from './BiomeSelection.js';
 import type { CameraModeConfig } from './CameraModeConfig.js';
 import type { TerrainAdapterParams } from './TerrainAdapterParams.js';
+import type { SpawnPosition } from './SpawnPosition.js';
+import type { PipelineWiringRecord } from './PipelineWiringRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,6 +25,7 @@ export namespace QuarryWalkBlueprint {
   export type PropertyKeys =
     | 'blueprintId'
     | 'blueprintName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'domainSlug'
     | 'egressPermitted'
@@ -28,13 +33,20 @@ export namespace QuarryWalkBlueprint {
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cameraConfigs: CameraModeConfig.ObjectSet;
+    readonly biomeSelections: BiomeSelection.ObjectSet;
+    readonly cameraModeConfigs: CameraModeConfig.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly pipelineWiringRecords: PipelineWiringRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly spawnPositions: SpawnPosition.ObjectSet;
-    readonly terrainParams: TerrainAdapterParams.ObjectSet;
+    readonly terrainAdapterParams: TerrainAdapterParams.ObjectSet;
   }
 
   export interface Props {
@@ -50,6 +62,12 @@ export namespace QuarryWalkBlueprint {
      *   display name: 'BlueprintName'
      */
     readonly blueprintName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +113,24 @@ export namespace QuarryWalkBlueprint {
     /**
      *   property status: active
      *
+     *   display name: 'LastModifiedAt'
+     */
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -134,7 +170,7 @@ export interface QuarryWalkBlueprint extends $ObjectTypeDefinition {
     strictProps: QuarryWalkBlueprint.StrictProps;
     requiredProps: 'entityId';
     apiName: 'QuarryWalkBlueprint';
-    description: 'Top-level configuration contract artifact that binds together spawn, camera, terrain, and biome settings for a quarry-walk session.';
+    description: 'Top-level configuration contract for the quarry-walk game, restored from the legacy kami-engine Rust crate as part of the clj-wgsl migration.';
     displayName: 'Quarry Walk Blueprint';
     icon: {
       type: 'blueprint';
@@ -143,15 +179,19 @@ export interface QuarryWalkBlueprint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cameraConfigs: $ObjectMetadata.Link<CameraModeConfig, true>;
+      biomeSelections: $ObjectMetadata.Link<BiomeSelection, true>;
+      cameraModeConfigs: $ObjectMetadata.Link<CameraModeConfig, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      pipelineWiringRecords: $ObjectMetadata.Link<PipelineWiringRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       spawnPositions: $ObjectMetadata.Link<SpawnPosition, true>;
-      terrainParams: $ObjectMetadata.Link<TerrainAdapterParams, true>;
+      terrainAdapterParams: $ObjectMetadata.Link<TerrainAdapterParams, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -169,6 +209,12 @@ export interface QuarryWalkBlueprint extends $ObjectTypeDefinition {
        *   display name: 'BlueprintName'
        */
       blueprintName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,6 +257,24 @@ export interface QuarryWalkBlueprint extends $ObjectTypeDefinition {
        *   display name: 'IsActive'
        */
       isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastModifiedAt'
+       */
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

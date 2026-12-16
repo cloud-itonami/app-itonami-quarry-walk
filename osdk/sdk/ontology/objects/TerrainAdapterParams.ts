@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { QuarryWalkBlueprint } from './QuarryWalkBlueprint.js';
-import type { PipelineWiringRecord } from './PipelineWiringRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +17,39 @@ import type {
 
 export namespace TerrainAdapterParams {
   export type PropertyKeys =
-    | 'chunkSizeMeters'
+    | 'adapterVersion'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'lodLevel'
-    | 'terrainStreamingEnabled'
+    | 'isRefreshPending'
+    | 'lastRefreshedAt'
+    | 'lodDistanceMeters'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'waterSurfaceHeight';
+    | 'waterLevelMeters';
 
   export interface Links {
     readonly parentBlueprint: $SingleLinkAccessor<QuarryWalkBlueprint>;
-    readonly pipelineWiringRecords: PipelineWiringRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChunkSizeMeters'
+     *   display name: 'AdapterVersion'
      */
-    readonly chunkSizeMeters: $PropType['integer'] | undefined;
+    readonly adapterVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,21 +83,33 @@ export namespace TerrainAdapterParams {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'IsRefreshPending'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly isRefreshPending: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LodLevel'
+     *   display name: 'LastRefreshedAt'
      */
-    readonly lodLevel: $PropType['integer'] | undefined;
+    readonly lastRefreshedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TerrainStreamingEnabled'
+     *   display name: 'LodDistanceMeters'
      */
-    readonly terrainStreamingEnabled: $PropType['boolean'] | undefined;
+    readonly lodDistanceMeters: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,9 +125,9 @@ export namespace TerrainAdapterParams {
     /**
      *   property status: active
      *
-     *   display name: 'WaterSurfaceHeight'
+     *   display name: 'WaterLevelMeters'
      */
-    readonly waterSurfaceHeight: $PropType['double'] | undefined;
+    readonly waterLevelMeters: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +158,7 @@ export interface TerrainAdapterParams extends $ObjectTypeDefinition {
     strictProps: TerrainAdapterParams.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TerrainAdapterParams';
-    description: 'Typed scalar export for terrain streaming and water adapter parameters consumed by kami_terrain_scene.';
+    description: 'Typed scalar record for terrain and water adapter parameters consumed by kami_pipelines.';
     displayName: 'Terrain Adapter Parameters';
     icon: {
       type: 'blueprint';
@@ -148,14 +167,13 @@ export interface TerrainAdapterParams extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentBlueprint: $ObjectMetadata.Link<QuarryWalkBlueprint, false>;
-      pipelineWiringRecords: $ObjectMetadata.Link<PipelineWiringRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +182,15 @@ export interface TerrainAdapterParams extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChunkSizeMeters'
+       *   display name: 'AdapterVersion'
        */
-      chunkSizeMeters: $PropertyDef<'integer', 'nullable', 'single'>;
+      adapterVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,21 +224,33 @@ export interface TerrainAdapterParams extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'IsRefreshPending'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isRefreshPending: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LodLevel'
+       *   display name: 'LastRefreshedAt'
        */
-      lodLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastRefreshedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TerrainStreamingEnabled'
+       *   display name: 'LodDistanceMeters'
        */
-      terrainStreamingEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lodDistanceMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,9 +266,9 @@ export interface TerrainAdapterParams extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WaterSurfaceHeight'
+       *   display name: 'WaterLevelMeters'
        */
-      waterSurfaceHeight: $PropertyDef<'double', 'nullable', 'single'>;
+      waterLevelMeters: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.TerrainAdapterParams';
     status: 'ACTIVE';

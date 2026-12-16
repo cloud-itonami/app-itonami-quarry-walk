@@ -14,6 +14,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   BiomeSelection,
   CameraModeConfig,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PipelineWiringRecord,
   QuarryWalkBlueprint,
   SpawnPosition,

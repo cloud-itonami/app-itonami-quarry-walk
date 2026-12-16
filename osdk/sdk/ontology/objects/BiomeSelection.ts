@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SpawnPosition } from './SpawnPosition.js';
+import type { QuarryWalkBlueprint } from './QuarryWalkBlueprint.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +17,38 @@ import type {
 
 export namespace BiomeSelection {
   export type PropertyKeys =
-    | 'biomeEnabled'
-    | 'biomeIdentifier'
+    | 'biomeCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'selectionPriority'
-    | 'spawnDensityFactor'
+    | 'isDefault'
+    | 'lastToggledAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'selectionWeight'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly constrainedSpawns: SpawnPosition.ObjectSet;
+    readonly parentBlueprint: $SingleLinkAccessor<QuarryWalkBlueprint>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BiomeEnabled'
+     *   display name: 'BiomeCode'
      */
-    readonly biomeEnabled: $PropType['boolean'] | undefined;
+    readonly biomeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BiomeIdentifier'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly biomeIdentifier: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +82,33 @@ export namespace BiomeSelection {
     /**
      *   property status: active
      *
-     *   display name: 'SelectionPriority'
+     *   display name: 'IsDefault'
      */
-    readonly selectionPriority: $PropType['integer'] | undefined;
+    readonly isDefault: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpawnDensityFactor'
+     *   display name: 'LastToggledAt'
      */
-    readonly spawnDensityFactor: $PropType['double'] | undefined;
+    readonly lastToggledAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SelectionWeight'
+     */
+    readonly selectionWeight: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface BiomeSelection extends $ObjectTypeDefinition {
     strictProps: BiomeSelection.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BiomeSelection';
-    description: 'Record capturing which biome is selected for the quarry-walk session and its associated spawn and terrain constraints.';
+    description: 'Typed scalar record governing which biome the quarry-walk scene renders, replacing open-ended host map exposure.';
     displayName: 'Biome Selection';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface BiomeSelection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constrainedSpawns: $ObjectMetadata.Link<SpawnPosition, true>;
+      parentBlueprint: $ObjectMetadata.Link<QuarryWalkBlueprint, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +175,15 @@ export interface BiomeSelection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BiomeEnabled'
+       *   display name: 'BiomeCode'
        */
-      biomeEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      biomeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BiomeIdentifier'
+       *   display name: 'CanonicalTargetId'
        */
-      biomeIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +217,33 @@ export interface BiomeSelection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SelectionPriority'
+       *   display name: 'IsDefault'
        */
-      selectionPriority: $PropertyDef<'integer', 'nullable', 'single'>;
+      isDefault: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpawnDensityFactor'
+       *   display name: 'LastToggledAt'
        */
-      spawnDensityFactor: $PropertyDef<'double', 'nullable', 'single'>;
+      lastToggledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SelectionWeight'
+       */
+      selectionWeight: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

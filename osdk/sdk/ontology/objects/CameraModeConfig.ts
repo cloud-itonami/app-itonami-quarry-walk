@@ -17,16 +17,18 @@ import type {
 
 export namespace CameraModeConfig {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'farClipDistance'
     | 'fieldOfViewDegrees'
     | 'governanceStatus'
-    | 'inputWiringEnabled'
-    | 'modeIdentifier'
-    | 'nearClipDistance'
+    | 'isLocked'
+    | 'lastReassignedAt'
+    | 'modeCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +37,12 @@ export namespace CameraModeConfig {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +70,6 @@ export namespace CameraModeConfig {
     /**
      *   property status: active
      *
-     *   display name: 'FarClipDistance'
-     */
-    readonly farClipDistance: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'FieldOfViewDegrees'
      */
     readonly fieldOfViewDegrees: $PropType['double'] | undefined;
@@ -80,21 +82,33 @@ export namespace CameraModeConfig {
     /**
      *   property status: active
      *
-     *   display name: 'InputWiringEnabled'
+     *   display name: 'IsLocked'
      */
-    readonly inputWiringEnabled: $PropType['boolean'] | undefined;
+    readonly isLocked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ModeIdentifier'
+     *   display name: 'LastReassignedAt'
      */
-    readonly modeIdentifier: $PropType['string'] | undefined;
+    readonly lastReassignedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NearClipDistance'
+     *   display name: 'ModeCode'
      */
-    readonly nearClipDistance: $PropType['double'] | undefined;
+    readonly modeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface CameraModeConfig extends $ObjectTypeDefinition {
     strictProps: CameraModeConfig.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CameraModeConfig';
-    description: 'Configuration record specifying camera mode, field-of-view, and input wiring parameters for the quarry-walk session.';
+    description: 'Typed scalar record for camera mode assignment, replacing the legacy wasm-bindgen camera/input wiring.';
     displayName: 'Camera Mode Configuration';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface CameraModeConfig extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentBlueprint: $ObjectMetadata.Link<QuarryWalkBlueprint, false>;
@@ -158,6 +172,12 @@ export interface CameraModeConfig extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +205,6 @@ export interface CameraModeConfig extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FarClipDistance'
-       */
-      farClipDistance: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'FieldOfViewDegrees'
        */
       fieldOfViewDegrees: $PropertyDef<'double', 'nullable', 'single'>;
@@ -203,21 +217,33 @@ export interface CameraModeConfig extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InputWiringEnabled'
+       *   display name: 'IsLocked'
        */
-      inputWiringEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ModeIdentifier'
+       *   display name: 'LastReassignedAt'
        */
-      modeIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      lastReassignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NearClipDistance'
+       *   display name: 'ModeCode'
        */
-      nearClipDistance: $PropertyDef<'double', 'nullable', 'single'>;
+      modeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

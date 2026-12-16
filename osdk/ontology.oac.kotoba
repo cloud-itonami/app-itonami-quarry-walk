@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.quarrywalkconfig.ontology
+(ontology cloud.itonami.quarrywalkconfiguration.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-quarry-walk")
-  (:iri-base "https://itonami.cloud/ns/quarry-walk-config#")
+  (:iri-base "https://itonami.cloud/ns/quarry-walk-configuration#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :quarry-walk-config/QuarryWalkBlueprint
+  (class :quarry-walk-configuration/QuarryWalkBlueprint
     (:extends [:kotoba/Resource])
-    (:implements [:quarry-walk-config/DomainGovernedArtifact])
-    (:primary-key :quarry-walk-config/entityId)
-    (:required [:quarry-walk-config/entityId :quarry-walk-config/blueprintId :quarry-walk-config/blueprintName :quarry-walk-config/domainSlug :quarry-walk-config/isActive])
-    (:invariant "isActive must be true for at most one QuarryWalkBlueprint per domainSlug; blueprintId must match the ISIC Rev.5 structure table.")
-    (:meaning "Root aggregate enforcing that every quarry-walk session must have exactly one active blueprint with ISIC-rev5 classification."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :quarry-walk-configuration/entityId)
+    (:required [:quarry-walk-configuration/entityId :quarry-walk-configuration/blueprintId :quarry-walk-configuration/blueprintName :quarry-walk-configuration/domainSlug :quarry-walk-configuration/isActive :quarry-walk-configuration/lastModifiedAt])
+    (:invariant "isActive must be true for at most one QuarryWalkBlueprint per blueprintId; validationDigest must be non-empty before activation.")
+    (:meaning "Root aggregate enforcing that exactly one active blueprint exists per domain slug."))
 
-  (class :quarry-walk-config/SpawnPosition
+  (class :quarry-walk-configuration/BiomeSelection
     (:extends [:kotoba/Resource])
-    (:implements [:quarry-walk-config/DomainGovernedArtifact])
-    (:primary-key :quarry-walk-config/entityId)
-    (:required [:quarry-walk-config/entityId :quarry-walk-config/xCoordinate :quarry-walk-config/yCoordinate :quarry-walk-config/zCoordinate :quarry-walk-config/yawAngle :quarry-walk-config/spawnEnabled])
-    (:invariant "xCoordinate, yCoordinate, and zCoordinate must all be finite doubles; spawnEnabled must be true for at least one SpawnPosition linked to eac")
-    (:meaning "Typed scalar export preserving spawn coordinates without exposing an open-ended host map."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :quarry-walk-configuration/entityId)
+    (:required [:quarry-walk-configuration/entityId :quarry-walk-configuration/biomeCode :quarry-walk-configuration/isDefault :quarry-walk-configuration/selectionWeight :quarry-walk-configuration/lastToggledAt])
+    (:invariant "isDefault must be true for at most one BiomeSelection per parentBlueprint; selectionWeight must be non-negative.")
+    (:meaning "Scalar value object governing biome assignment within the quarry-walk scene."))
 
-  (class :quarry-walk-config/CameraModeConfig
+  (class :quarry-walk-configuration/CameraModeConfig
     (:extends [:kotoba/Resource])
-    (:implements [:quarry-walk-config/DomainGovernedArtifact])
-    (:primary-key :quarry-walk-config/entityId)
-    (:required [:quarry-walk-config/entityId :quarry-walk-config/modeIdentifier :quarry-walk-config/fieldOfViewDegrees :quarry-walk-config/nearClipDistance :quarry-walk-config/farClipDistance :quarry-walk-config/inputWiringEnabled])
-    (:invariant "fieldOfViewDegrees must be in (0, 180); nearClipDistance must be positive and less than farClipDistance.")
-    (:meaning "Camera mode and input wiring configuration record within the capability-gated Kami responsibilities."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :quarry-walk-configuration/entityId)
+    (:required [:quarry-walk-configuration/entityId :quarry-walk-configuration/modeCode :quarry-walk-configuration/fieldOfViewDegrees :quarry-walk-configuration/isLocked :quarry-walk-configuration/lastReassignedAt])
+    (:invariant "When isLocked is true, modeCode and fieldOfViewDegrees must not be mutated; fieldOfViewDegrees must be in (0, 180].")
+    (:meaning "Scalar value object for camera mode assignment with lock enforcement."))
 
-  (class :quarry-walk-config/TerrainAdapterParams
+  (class :quarry-walk-configuration/TerrainAdapterParams
     (:extends [:kotoba/Resource])
-    (:implements [:quarry-walk-config/DomainGovernedArtifact])
-    (:primary-key :quarry-walk-config/entityId)
-    (:required [:quarry-walk-config/entityId :quarry-walk-config/lodLevel :quarry-walk-config/waterSurfaceHeight :quarry-walk-config/terrainStreamingEnabled :quarry-walk-config/chunkSizeMeters :quarry-walk-config/lastUpdated])
-    (:invariant "lodLevel must be a non-negative integer; chunkSizeMeters must be positive; terrainStreamingEnabled must be true when linked to an active blu")
-    (:meaning "Terrain streaming and water adapter parameter record consumed by kami_terrain_scene."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :quarry-walk-configuration/entityId)
+    (:required [:quarry-walk-configuration/entityId :quarry-walk-configuration/adapterVersion :quarry-walk-configuration/waterLevelMeters :quarry-walk-configuration/lodDistanceMeters :quarry-walk-configuration/isRefreshPending :quarry-walk-configuration/lastRefreshedAt])
+    (:invariant "isRefreshPending must be false after a successful refresh; waterLevelMeters must be >= 0.")
+    (:meaning "Scalar value object for terrain and water adapter configuration."))
 
-  (class :quarry-walk-config/BiomeSelection
+  (class :quarry-walk-configuration/SpawnPosition
     (:extends [:kotoba/Resource])
-    (:implements [:quarry-walk-config/DomainGovernedArtifact])
-    (:primary-key :quarry-walk-config/entityId)
-    (:required [:quarry-walk-config/entityId :quarry-walk-config/biomeIdentifier :quarry-walk-config/selectionPriority :quarry-walk-config/biomeEnabled :quarry-walk-config/spawnDensityFactor])
-    (:invariant "selectionPriority must be unique among all BiomeSelection records linked to the same blueprint; spawnDensityFactor must be positive.")
-    (:meaning "Biome selection record constraining spawn density and terrain parameters for the quarry-walk session."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :quarry-walk-configuration/entityId)
+    (:required [:quarry-walk-configuration/entityId :quarry-walk-configuration/xCoordinate :quarry-walk-configuration/yCoordinate :quarry-walk-configuration/zCoordinate :quarry-walk-configuration/isGroundLevel :quarry-walk-configuration/lastUpdatedAt])
+    (:invariant "All three coordinates (x, y, z) must be finite doubles; isGroundLevel must be consistent with yCoordinate.")
+    (:meaning "Scalar value object for player spawn coordinate preservation."))
 
-  (class :quarry-walk-config/PipelineWiringRecord
+  (class :quarry-walk-configuration/PipelineWiringRecord
     (:extends [:kotoba/Resource])
-    (:implements [:quarry-walk-config/DomainGovernedArtifact])
-    (:primary-key :quarry-walk-config/entityId)
-    (:required [:quarry-walk-config/entityId :quarry-walk-config/wiringSequence :quarry-walk-config/sourceBuilder :quarry-walk-config/targetBuilder :quarry-walk-config/wiringActive :quarry-walk-config/wiredAt])
-    (:invariant "wiringSequence must be unique and monotonically increasing per sourceTerrainParams; wiringActive must be true for all records in an active p")
-    (:meaning "Capability-gated wiring record documenting builder call sequences between KamiApp, kami_pipelines, and kami_terrain_scene."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :quarry-walk-configuration/entityId)
+    (:required [:quarry-walk-configuration/entityId :quarry-walk-configuration/wiringSlot :quarry-walk-configuration/sourceStage :quarry-walk-configuration/targetStage :quarry-walk-configuration/isCapabilityGated :quarry-walk-configuration/wiringOrder])
+    (:invariant "wiringOrder must be unique and positive within a parentBlueprint; isCapabilityGated must be true for all records referencing rendering stage")
+    (:meaning "Edge record enforcing capability-gated wiring between pipeline stages."))
 
-  (relation :quarry-walk-config/blueprintContainsSpawn
-    (:from :quarry-walk-config/QuarryWalkBlueprint)
-    (:to :quarry-walk-config/SpawnPosition)
-    (:foreign-key :quarry-walk-config/entityId))
+  (relation :quarry-walk-configuration/biomeSelections
+    (:from :quarry-walk-configuration/QuarryWalkBlueprint)
+    (:to :quarry-walk-configuration/BiomeSelection)
+    (:foreign-key :quarry-walk-configuration/entityId))
 
-  (relation :quarry-walk-config/blueprintContainsCamera
-    (:from :quarry-walk-config/QuarryWalkBlueprint)
-    (:to :quarry-walk-config/CameraModeConfig)
-    (:foreign-key :quarry-walk-config/entityId))
+  (relation :quarry-walk-configuration/cameraModeConfigs
+    (:from :quarry-walk-configuration/QuarryWalkBlueprint)
+    (:to :quarry-walk-configuration/CameraModeConfig)
+    (:foreign-key :quarry-walk-configuration/entityId))
 
-  (relation :quarry-walk-config/blueprintContainsTerrain
-    (:from :quarry-walk-config/QuarryWalkBlueprint)
-    (:to :quarry-walk-config/TerrainAdapterParams)
-    (:foreign-key :quarry-walk-config/entityId))
+  (relation :quarry-walk-configuration/terrainAdapterParams
+    (:from :quarry-walk-configuration/QuarryWalkBlueprint)
+    (:to :quarry-walk-configuration/TerrainAdapterParams)
+    (:foreign-key :quarry-walk-configuration/entityId))
 
-  (relation :quarry-walk-config/biomeConstrainsSpawn
-    (:from :quarry-walk-config/BiomeSelection)
-    (:to :quarry-walk-config/SpawnPosition)
-    (:foreign-key :quarry-walk-config/entityId))
+  (relation :quarry-walk-configuration/spawnPositions
+    (:from :quarry-walk-configuration/QuarryWalkBlueprint)
+    (:to :quarry-walk-configuration/SpawnPosition)
+    (:foreign-key :quarry-walk-configuration/entityId))
 
-  (relation :quarry-walk-config/terrainFeedsPipeline
-    (:from :quarry-walk-config/TerrainAdapterParams)
-    (:to :quarry-walk-config/PipelineWiringRecord)
-    (:foreign-key :quarry-walk-config/entityId))
+  (relation :quarry-walk-configuration/pipelineWiringRecords
+    (:from :quarry-walk-configuration/QuarryWalkBlueprint)
+    (:to :quarry-walk-configuration/PipelineWiringRecord)
+    (:foreign-key :quarry-walk-configuration/entityId))
 
-  (action :quarry-walk-config/activate-quarry-walk-blueprint
-    (:target :quarry-walk-config/QuarryWalkBlueprint)
+  (cross-relation :quarry-walk-configuration/quarryWalkConfigurationToRepositoryAnchor
+    (:from :quarry-walk-configuration/QuarryWalkBlueprint)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :quarry-walk-configuration/repositoryAnchorId))
+
+  (cross-relation :quarry-walk-configuration/quarryWalkConfigurationToCanonicalParent
+    (:from :quarry-walk-configuration/QuarryWalkBlueprint)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :quarry-walk-configuration/canonicalTargetId))
+
+  (action :quarry-walk-configuration/activate-quarry-walk-blueprint
+    (:target :quarry-walk-configuration/QuarryWalkBlueprint)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isActive to true on the target blueprint, enabling it for pipeline execution."))
+    (:meaning "Activates a quarry-walk blueprint, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE admission."))
 
-  (action :quarry-walk-config/deactivate-quarry-walk-blueprint
-    (:target :quarry-walk-config/QuarryWalkBlueprint)
+  (action :quarry-walk-configuration/deactivate-quarry-walk-blueprint
+    (:target :quarry-walk-configuration/QuarryWalkBlueprint)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isActive to false on the target blueprint, disabling it from the active pipeline."))
+    (:meaning "Deactivates a quarry-walk blueprint, revoking its execution admission and egress permission."))
 
-  (action :quarry-walk-config/update-spawn-coordinates
-    (:target :quarry-walk-config/SpawnPosition)
+  (action :quarry-walk-configuration/reassign-camera-mode
+    (:target :quarry-walk-configuration/CameraModeConfig)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Modifies the x, y, z coordinate values on the target spawn position record."))
+    (:meaning "Reassigns the active camera mode for a quarry-walk blueprint, respecting lock constraints."))
 
-  (action :quarry-walk-config/toggle-biome-selection
-    (:target :quarry-walk-config/BiomeSelection)
+  (action :quarry-walk-configuration/refresh-terrain-adapter
+    (:target :quarry-walk-configuration/TerrainAdapterParams)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Flips the biomeEnabled boolean on the target biome selection record."))
+    (:meaning "Triggers a refresh of terrain and water adapter parameters for the quarry-walk scene."))
 
-  (action :quarry-walk-config/reassign-camera-mode
-    (:target :quarry-walk-config/CameraModeConfig)
+  (action :quarry-walk-configuration/toggle-biome-selection
+    (:target :quarry-walk-configuration/BiomeSelection)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the modeIdentifier on the target camera mode configuration to a new named mode."))
+    (:meaning "Toggles the active biome selection for the quarry-walk scene."))
 
-  (action :quarry-walk-config/refresh-terrain-adapter
-    (:target :quarry-walk-config/TerrainAdapterParams)
+  (action :quarry-walk-configuration/update-spawn-coordinates
+    (:target :quarry-walk-configuration/SpawnPosition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the lastUpdated timestamp and lodLevel on the target terrain adapter record."))
+    (:meaning "Updates the x, y, z spawn coordinates for the quarry-walk player entry point."))
 
 )

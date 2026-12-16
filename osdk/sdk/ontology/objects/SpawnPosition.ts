@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { QuarryWalkBlueprint } from './QuarryWalkBlueprint.js';
-import type { BiomeSelection } from './BiomeSelection.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,33 @@ import type {
 
 export namespace SpawnPosition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'spawnEnabled'
+    | 'isGroundLevel'
+    | 'lastUpdatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'xCoordinate'
-    | 'yawAngle'
     | 'yCoordinate'
     | 'zCoordinate';
 
   export interface Links {
-    readonly constrainingBiome: $SingleLinkAccessor<BiomeSelection>;
     readonly parentBlueprint: $SingleLinkAccessor<QuarryWalkBlueprint>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +77,27 @@ export namespace SpawnPosition {
     /**
      *   property status: active
      *
-     *   display name: 'SpawnEnabled'
+     *   display name: 'IsGroundLevel'
      */
-    readonly spawnEnabled: $PropType['boolean'] | undefined;
+    readonly isGroundLevel: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastUpdatedAt'
+     */
+    readonly lastUpdatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,12 +116,6 @@ export namespace SpawnPosition {
      *   display name: 'XCoordinate'
      */
     readonly xCoordinate: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'YawAngle'
-     */
-    readonly yawAngle: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface SpawnPosition extends $ObjectTypeDefinition {
     strictProps: SpawnPosition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SpawnPosition';
-    description: 'Typed scalar export defining the initial spawn coordinates and orientation for the quarry-walk entity.';
+    description: 'Typed scalar record for the player spawn coordinate, preserving portable configuration without exposing an open-ended host map.';
     displayName: 'Spawn Position';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,24 @@ export interface SpawnPosition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constrainingBiome: $ObjectMetadata.Link<BiomeSelection, false>;
       parentBlueprint: $ObjectMetadata.Link<QuarryWalkBlueprint, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +218,27 @@ export interface SpawnPosition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SpawnEnabled'
+       *   display name: 'IsGroundLevel'
        */
-      spawnEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isGroundLevel: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastUpdatedAt'
+       */
+      lastUpdatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,12 +257,6 @@ export interface SpawnPosition extends $ObjectTypeDefinition {
        *   display name: 'XCoordinate'
        */
       xCoordinate: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'YawAngle'
-       */
-      yawAngle: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
